@@ -37,7 +37,7 @@ vim_api.nvim_create_autocmd('FileType', {
 vim_api.nvim_create_autocmd('FileType', {
   pattern = 'gitrebase',
   callback = function()
-    local lnum = vim_fn.search [[^pick .\+\n\n# Rebase]]
+    local lnum = vim_fn.search [[\v^(pick|merge) .+\n\n# Rebase]]
     if lnum == 0 then return end
 
     local win_height = vim_api.nvim_win_get_height(0)
